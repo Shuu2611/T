@@ -1,0 +1,372 @@
+/* style.css - Premium Sales Management System */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #334155;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --table-header-bg: #f1f5f9;
+    --table-header-text: #475569;
+    --danger-color: #ef4444;
+    --danger-hover: #dc2626;
+    --success-color: #10b981;
+    --success-hover: #059669;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    background-color: var(--card-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 950px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.01);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+h1 {
+    color: #0f172a;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 24px;
+    text-align: center;
+    font-size: 2.2em;
+    letter-spacing: -0.02em;
+}
+
+h3 {
+    color: #1e293b;
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-size: 1.25em;
+    font-weight: 600;
+}
+
+.nav-links {
+    margin-bottom: 24px;
+    background: #f8fafc;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* Action Links Specific */
+a[href*="delete"], a[href*="remove"] {
+    color: var(--danger-color);
+    background: rgba(239, 68, 68, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+a[href*="delete"]:hover, a[href*="remove"]:hover {
+    color: #fff;
+    background: var(--danger-hover);
+    text-decoration: none;
+}
+
+a[href*="all"], a[href*="detail"] {
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(37, 99, 235, 0.1);
+}
+a[href*="all"]:hover, a[href*="detail"]:hover {
+    background: var(--primary-color);
+    color: #fff;
+    text-decoration: none;
+}
+
+a[href*="upgrade"] {
+    color: var(--success-color);
+    background: rgba(16, 185, 129, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+a[href*="upgrade"]:hover {
+    color: #fff;
+    background: var(--success-hover);
+    text-decoration: none;
+}
+
+
+/* Table Styles */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    margin: 20px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+
+th, td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--table-header-bg);
+    color: var(--table-header-text);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.05em;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Form Styles */
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 6px;
+    grid-column: span 1;
+}
+
+.form-row.full-width {
+    grid-column: span 2;
+}
+
+.form-row label {
+    font-weight: 500;
+    color: var(--text-color);
+    font-size: 0.95em;
+}
+
+.form-row input, .form-row select {
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 15px;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+    color: var(--text-color);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-row input:focus, .form-row select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* New Invoice Specific */
+.invoice-wrapper {
+    background: #fff;
+    padding: 40px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin: 20px auto;
+    border: 1px solid var(--border-color);
+}
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 20px;
+}
+.invoice-title h1 {
+    margin: 0;
+    color: var(--primary-color);
+    text-align: left;
+    border: none;
+    padding: 0;
+}
+.invoice-title h3 {
+    margin: 5px 0 0 0;
+    color: var(--text-muted);
+    font-weight: 400;
+    text-align: left;
+}
+.invoice-details {
+    text-align: right;
+    color: var(--text-muted);
+}
+.invoice-details strong {
+    color: var(--text-color);
+}
+.invoice-bill-to {
+    margin-bottom: 30px;
+}
+.invoice-bill-to h4 {
+    margin: 0 0 10px 0;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 1px;
+}
+.invoice-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: 30px;
+}
+.invoice-summary-row {
+    display: flex;
+    justify-content: space-between;
+    width: 300px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.invoice-summary-row.total {
+    border-bottom: none;
+    font-weight: 700;
+    font-size: 1.25em;
+    color: var(--primary-color);
+}
+.action-btn {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    padding: 0;
+    font-size: 14px;
+    box-shadow: none;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+}
+.action-btn:hover {
+    background: none;
+    box-shadow: none;
+    color: var(--primary-hover);
+    transform: none;
+}
+
+/* Button Styles */
+.btn-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+    grid-column: span 2;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Home List Styles */
+ul {
+    list-style: none;
+    padding: 0;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+li {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+li:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+    box-shadow: 0 8px 15px -3px rgba(37, 99, 235, 0.15);
+}
+
+li a {
+    display: block;
+    padding: 18px 24px;
+    text-align: center;
+    font-size: 1.15em;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+li:hover a {
+    color: var(--primary-hover);
+    text-decoration: none;
+}
